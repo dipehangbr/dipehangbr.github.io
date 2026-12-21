@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分身_铃口_惩罚_求饶</title>
+<meta name="description" content="分身、铃口、惩罚、求饶主题的幻想小说阅读站，提供连载目录、角色设定、章节试读与读者讨论，支持标签筛选与互动阅读。">
+<meta name="keywords" content="分身,铃口,惩罚,求饶,幻想小说,连载阅读,角色设定">
+<style>
+:root{
+  --brand:#3b2f8f;
+  --brand-2:#6b5ce7;
+  --accent:#e2569b;
+  --ink:#1c1a2e;
+  --ink-2:#4a4763;
+  --line:#e3e0f2;
+  --bg:#f6f4fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(59,47,143,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* 顶部 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,244,252,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{
+  font-size:1.5rem;font-weight:800;letter-spacing:.06em;
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,var(--accent));
+  padding:.35rem .85rem;border-radius:12px;white-space:nowrap;
+}
+.logo:hover{text-decoration:none;filter:brightness(1.08)}
+.brand-desc{font-size:.82rem;color:var(--ink-2);line-height:1.35}
+.nav{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.92rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:#eae6fb;color:var(--brand);text-decoration:none}
+.burger{
+  display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.5rem .75rem;cursor:pointer;font-size:1rem;color:var(--brand);
+}
+
+/* 英雄区 */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,4rem);
+  background:
+    radial-gradient(900px 380px at 85% -10%,rgba(226,86,155,.22),transparent 65%),
+    radial-gradient(760px 380px at 0% 10%,rgba(107,92,231,.28),transparent 62%),
+    linear-gradient(180deg,#f2effd,#f6f4fc);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.25;margin:0 0 1rem;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--brand);background:linear-gradient(180deg,transparent 62%,rgba(226,86,155,.28) 62%)}
+.lead{font-size:1.05rem;color:var(--ink-2);margin:0 0 1.4rem;max-width:46ch}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.7rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 22px rgba(59,47,143,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(59,47,143,.34);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{background:#f0edfd;transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;gap:1.75rem;margin-top:1.75rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.55rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--ink-2)}
+.hero-art{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.hero-art img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* 通用区块 */
+section{padding:clamp(2.4rem,6vw,4.5rem) 0}
+.sec-head{max-width:60ch;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.4rem,2.8vw,2rem);margin:0 0 .5rem}
+.sec-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cdc6f5}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.05rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.08rem;line-height:1.45}
+.card-body p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+.tag{
+  font-size:.75rem;padding:.18rem .6rem;border-radius:999px;
+  background:#f0edfd;color:var(--brand);border:1px solid #e0dbf8;
+}
+
+/* 筛选 */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  font-family:inherit;transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{background:#f0edfd;color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.search-row input{
+  flex:1 1 220px;padding:.62rem 1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-row input::placeholder{color:#9a97b3}
+.empty{color:var(--ink-2);font-size:.95rem;padding:1.2rem;background:#fff;border-radius:var(--radius);border:1px dashed var(--line);text-align:center}
+
+/* 章节 / 时间线 */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.timeline li{
+  background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);
+  border-radius:12px;padding:1rem 1.2rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:border-left-color .2s,box-shadow .2s;
+}
+.timeline li:hover{border-left-color:var(--accent);box-shadow:var(--shadow)}
+.tl-no{font-weight:800;color:var(--brand);font-size:1.1rem;min-width:3.2rem}
+.tl-text h3{margin:.1rem 0 .3rem;font-size:1.02rem}
+.tl-text p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* 收藏 / 点赞面板 */
+.panel{
+  background:linear-gradient(135deg,#fff,#f3f0fd);
+  border:1px solid var(--line);border-radius:20px;padding:clamp(1.3rem,3vw,2.2rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:center;
+}
+.panel h2{margin:.2rem 0 .7rem;font-size:clamp(1.3rem,2.5vw,1.75rem)}
+.panel p{color:var(--ink-2);font-size:.96rem;margin:0 0 1rem}
+.interact{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.9rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.4rem;font-family:inherit;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.5rem 1rem;font-size:.9rem;color:var(--ink-2);cursor:pointer;
+  transition:all .18s;
+}
+.icon-btn:hover{background:#f0edfd;color:var(--brand);transform:translateY(-2px)}
+.icon-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.icon-btn.on:hover{background:#d1448a;color:#fff}
+.mini-note{font-size:.82rem;color:var(--ink-2)}
+.panel-art img{border-radius:16px;box-shadow:var(--shadow);aspect-ratio:1/1;object-fit:cover}
+
+/* 数据条 */
+.bars{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.7rem}
+.bars li{font-size:.88rem;color:var(--ink-2)}
+.bar{height:9px;background:#e6e1fb;border-radius:999px;overflow:hidden;margin-top:.28rem}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand-2),var(--accent))}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+details.item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;
+  transition:box-shadow .2s;
+}
+details.item[open]{box-shadow:var(--shadow);border-color:#cdc6f5}
+details.item summary{
+  cursor:pointer;font-weight:600;font-size:1rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.item summary::-webkit-details-marker{display:none}
+details.item summary::after{content:"＋";color:var(--brand);font-weight:800}
+details.item[open] summary::after{content:"－"}
+details.item p{margin:.7rem 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* 作者信息 */
+.authors{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.author{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;display:flex;gap:.85rem;align-items:center;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;text-align:left;font-family:inherit;border-width:1px;
+}
+.author:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 56px}
+.author b{display:block;font-size:.98rem}
+.author span{font-size:.82rem;color:var(--ink-2)}
+
+/* 页脚 */
+footer.site{
+  background:var(--ink);color:#d8d5ee;padding:2.8rem 0 1.6rem;margin-top:1rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer.site a{color:#c6c1ee}
+footer.site a:hover{color:#fff}
+footer h4{margin:0 0 .7rem;font-size:.95rem;color:#fff;letter-spacing:.05em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem}
+.copy{border-top:1px solid #34314d;margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast + Modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(28,26,46,.55);display:none;
+  align-items:center;justify-content:center;z-index:100;padding:1rem;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:18px;padding:1.5rem;max-width:440px;width:100%;
+  box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.modal-box h3{margin:0 0 .5rem;font-size:1.15rem}
+.modal-box p{color:var(--ink-2);font-size:.93rem;margin:0 0 1rem}
+.modal-close{margin-left:auto;display:block;background:#f0edfd;border:none;color:var(--brand);border-radius:8px;padding:.35rem .7rem;cursor:pointer;font-family:inherit}
+
+/* 回到顶部 */
+#top-btn{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s;
+  z-index:60;
+}
+#top-btn.show{opacity:1;pointer-events:auto}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .authors{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4vw 1rem;flex-direction:column;gap:.15rem;
+    box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .brand-desc{display:none}
+  .g3,.g2,.authors{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .topbar{position:relative;flex-wrap:nowrap}
+  .hero-stats{gap:1.1rem}
+  .timeline li{flex-direction:column;gap:.3rem}
+}
+@media (max-width:420px){
+  body{font-size:.95rem}
+  .btn{padding:.6rem 1.1rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap topbar">
+    <a href="#top" class="logo" aria-label="分身 · 铃口 · 惩罚 · 求饶 首页">分身</a>
+    <p class="brand-desc">幻想叙事阅读站<br>分身 / 铃口 / 惩罚 / 求饶</p>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">☰ 目录</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#intro">全书概览</a>
+      <a href="#volumes">卷目</a>
+      <a href="#chapters">试读</a>
+      <a href="#cast">角色</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">长篇幻想连载 · 2026 新修版</span>
+        <h1>一个身份，无数个<em>分身</em>；一句话，<em>求饶</em>也要讲规矩</h1>
+        <p class="lead">在《分身》系列里，每道分身都带着自己的记忆和脾气；摇响铃口，契约即刻生效；惩罚与求饶不是情绪，而是可以被记录、被核对的条款。这是关于三重身份、一道铃口与一种边界感的长篇故事。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#chapters">开始试读</a>
+          <a class="btn btn-ghost" href="#cast">认识角色</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>4</b><span>核心关键词</span></div>
+          <div class="stat"><b>12</b><span>已公开卷目</span></div>
+          <div class="stat"><b>18.6万</b><span>累计字数</span></div>
+          <div class="stat"><b>4.8</b><span>读者评分</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=70" alt="夜雾中的钟楼与悬铃，呼应《分身》中铃口契约的场景">
+      </figure>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">全书概览</span>
+        <h2>分身、铃口、惩罚、求饶：四个词撑起的叙事骨架</h2>
+        <p>很多人以为这四个词只是冲突的起点，其实它们是一套完整的关系结构——分身的数量决定视角，铃口决定权力，惩罚决定秩序，求饶决定退路。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="夜色山谷中的分岔道路，象征分身所面对的多重身份选择">
+          <div class="card-body">
+            <h3>分身：不是复制，而是分裂后的责任</h3>
+            <p>主角的每一道分身都对应一段被切割的记忆。分身越多，判断越快，代价也越具体：分身的伤会回到本体，分身的谎言也留在本体。故事用分身数来量化一个人的心力透支，而不是单纯炫耀能力。</p>
+            <div class="tags"><span class="tag">分身设定</span><span class="tag">记忆切割</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=70" alt="悬挂的金属铃铛与垂下的绳结，隐喻铃口契约的约束">
+          <div class="card-body">
+            <h3>铃口：契约的开关，也是叙事的节拍器</h3>
+            <p>铃口是全书最重要的道具。它悬在旧钟楼顶层，铃响一遍，契约生效；铃响两遍，契约升级；铃响三遍，所有分身必须归位。作者把铃口写成节拍器，读者可以从铃的次数读出现在是第几幕。</p>
+            <div class="tags"><span class="tag">铃口契约</span><span class="tag">叙事节拍</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=70" alt="灰蓝色调的空旷走廊，表现惩罚条款执行时的严肃氛围">
+          <div class="card-body">
+            <h3>惩罚：写进条款里的代价</h3>
+            <p> punishments 从不即兴发生。每一次惩罚都在卷首预告，由铃口确认，由分身执行，由本体承担。读者因此能在阅读时做推演：这一章谁会被罚，罚多重，值不值。可预测性反而带来了紧张感。</p>
+            <div class="tags"><span class="tag">惩罚条款</span><span class="tag">代价机制</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=70" alt="黎明时分的湖面与微光，对应求饶之后重新获得的机会">
+          <div class="card-body">
+            <h3>求饶：不是软弱，而是可协商的退路</h3>
+            <p>在这个世界里，求饶有固定格式：说清认罚内容、说明已知代价、给出可执行的补偿。说得明白的人，惩罚减半；说得含糊的人，铃口会自动加码。故事最精彩的部分，往往就是一段条理清晰的求饶陈述。</p>
+            <div class="tags"><span class="tag">求饶格式</span><span class="tag">协商退路</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="volumes" style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">卷目</span>
+        <h2>已公开的十二卷：从第一次分身到第一份求饶记录</h2>
+        <p>按铃口响铃次数排列，每一卷对应一次契约变化。点击标签可筛选，也可以在下方搜索卷名与关键词。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="卷目标签筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="分身">分身</button>
+        <button class="chip" data-filter="铃口">铃口</button>
+        <button class="chip" data-filter="惩罚">惩罚</button>
+        <button class="chip" data-filter="求饶">求饶</button>
+      </div>
+
+      <div class="search-row">
+        <label for="volSearch" class="sr-only" style="position:absolute;left:-9999px">搜索卷目</label>
+        <input id="volSearch" type="search" placeholder="输入关键词筛选，例如：铃口、惩罚、求饶……">
+      </div>
+
+      <div class="grid g3" id="volGrid">
+        <article class="card" data-tags="分身">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=70" alt="第一卷封面：晨雾中的山间小屋，是分身第一次分裂的地点">
+          <div class="card-body">
+            <h3>卷一 · 第一次分身</h3>
+            <p>本体在山屋中第一次把记忆切成两半，出现最早的两道分身。这一卷几乎全是铺垫，但已经埋下铃口的位置。</p>
+            <div class="tags"><span class="tag">分身</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="铃口">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=70" alt="第二卷封面：山巅上的旧钟，铃口契约首次被摇响">
+          <div class="card-body">
+            <h3>卷二 · 铃口初响</h3>
+            <p>旧钟被摇响一次，契约正式生效。所有分身必须在三日内报备行踪，这一条后来成为惩罚条款的源头。</p>
+            <div class="tags"><span class="tag">铃口</span><span class="tag">契约</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="惩罚">
+          <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=70" alt="第三卷封面：雨中的石阶与铁门，记录第一次惩罚执行">
+          <div class="card-body">
+            <h3>卷三 · 第一次惩罚</h3>
+            <p>第三道分身擅自留在不该留的地方，本体第一次听到铃口两响。惩罚从这一卷开始有了明文格式。</p>
+            <div class="tags"><span class="tag">惩罚</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="求饶">
+          <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=800&q=70" alt="第四卷封面：林间透下的光，对应求饶陈述后的宽限">
+          <div class="card-body">
+            <h3>卷四 · 一份像样的求饶</h3>
+            <p>分身第一次按格式陈述求饶，三项补偿写得清清楚楚，惩罚减半。读者在这一卷第一次意识到求饶是可以练习的。</p>
+            <div class="tags"><span class="tag">求饶</span><span class="tag">减半</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="分身 铃口">
+          <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=800&q=70" alt="第五卷封面：瀑布与回声，象征多道分身同时回应铃口">
+          <div class="card-body">
+            <h3>卷五 · 三道分身同时应答</h3>
+            <p>铃口一次两响，三道分身同时在远处应答。身份混乱的代价第一次集中爆发，本体开始记不住谁是谁。</p>
+            <div class="tags"><span class="tag">分身</span><span class="tag">铃口</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="惩罚 求饶">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=70" alt="第六卷封面：湖畔夜色，惩罚与求饶在同一夜发生">
+          <div class="card-body">
+            <h3>卷六 · 那一夜谁先开口</h3>
+            <p>同样的过错摆在两道分身面前，一个先求饶，一个硬撑到底。到卷末，铃口给出了两种完全不同的结算方式。</p>
+            <div class="tags"><span class="tag">惩罚</span><span class="tag">求饶</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="铃口 惩罚">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="第七卷封面：雾中树影，铃口条款被改写的一卷">
+          <div class="card-body">
+            <h3>卷七 · 铃口条款被改写</h3>
+            <p>有人试图修改契约文本，铃口用一次异常的三响作出回应。惩罚不再只是个人代价，而波及整座钟楼。</p>
+            <div class="tags"><span class="tag">铃口</span><span class="tag">惩罚</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="分身">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=70" alt="第八卷封面：密林中的双生影子，对应分身之间的对峙">
+          <div class="card-body">
+            <h3>卷八 · 分身之间的对峙</h3>
+            <p>两道分身第一次为了同一个判断站在对立面，本体被迫承认：分身不是工具，而是各怀结论的人。</p>
+            <div class="tags"><span class="tag">分身</span><span class="tag">对峙</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="求饶">
+          <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=800&q=70" alt="第九卷封面：开阔草原上的白昼，求饶记录被公开朗读">
+          <div class="card-body">
+            <h3>卷九 · 求饶记录公开</h3>
+            <p>所有求饶陈述被当众朗读，措辞与态度成为评价标准。这一卷常被读者称为全系列最克制也最好看的答辩场。</p>
+            <div class="tags"><span class="tag">求饶</span><span class="tag">公开记录</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="铃口">
+          <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=70" alt="第十卷封面：深夜的钟楼窗口，铃口安静的一卷">
+          <div class="card-body">
+            <h3>卷十 · 铃口安静的那三天</h3>
+            <p>铃口连续三夜不响，契约仿佛失效。所有分身却在这一卷里第一次主动遵守条款，因为他们知道代价仍在。</p>
+            <div class="tags"><span class="tag">铃口</span><span class="tag">自省</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="惩罚">
+          <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=800&q=70" alt="第十一卷封面：落叶覆盖的石径，惩罚条款收束的一卷">
+          <div class="card-body">
+            <h3>卷十一 · 最轻的一种惩罚</h3>
+            <p>惩罚降到最低，只要求一句真实陈述。可越是轻，越难说真话，这一卷把重点从皮肉移到了诚实。</p>
+            <div class="tags"><span class="tag">惩罚</span><span class="tag">诚实</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="分身 铃口 惩罚 求饶">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="第十二卷封面：雪夜山谷中的灯火，四个关键词在终卷汇合">
+          <div class="card-body">
+            <h3>卷十二 · 归位</h3>
+            <p>分身、铃口、惩罚、求饶在终卷全部汇合。本体最后一次摇铃，所有人同时收到通知：这一回，归位由他们自己决定。</p>
+            <div class="tags"><span class="tag">分身</span><span class="tag">铃口</span><span class="tag">惩罚</span><span class="tag">求饶</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="volEmpty" hidden>没有找到匹配的卷目，试试换一个关键词，例如“铃口”或“求饶”。</p>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">试读</span>
+        <h2>三章试读：铃口怎么响，惩罚怎么落，求饶怎么说</h2>
+        <p>下面是三章节选，分别展示铃口、惩罚与求饶在文本中的处理方式。每一条都保留了原作的分段节奏。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <div class="tl-no">§1</div>
+          <div class="tl-text">
+            <h3>铃口第一次被摇响</h3>
+            <p>钟楼顶层没有灯，只有一圈系着铜铃的旧绳。他抬手，绳结松了一寸，铃口发出一声很短的响。不是清脆的那种，更像有人用指节敲了一下木门。远处的两道分身同时停步，因为他们都听见了同一件事：契约开始了。铃只响一遍，规则却已经刻进每个人的耳朵里——三日之内，报备行踪；不得以分身之身代本体说话；不得借铃声掩盖自己没做的事。</p>
+          </div>
+        </li>
+        <li>
+          <div class="tl-no">§2</div>
+          <div class="tl-text">
+            <h3>惩罚的格式</h3>
+            <p>惩罚从来不写“重罚”两个字。它写的是：回钟楼顶层站一夜，站到铃口自然风干；或者交回一段记忆，且不能是无关紧要的那一段。文本里最冷静的一句话是：“你可以选择不接受，但铃口的记录不会消失。”这就是这个世界的惩罚——它不需要情绪，也不需要围观，它只需要一条可以核对的条款。</p>
+          </div>
+        </li>
+        <li>
+          <div class="tl-no">§3</div>
+          <div class="tl-text">
+            <h3>一份完整的求饶</h3>
+            <p>他没有跪下，只是把话说得清楚：“我认罚。我知道代价是这一段记忆，也知道它无法追回。我能给的补偿是：今后所有涉及钟楼的判断，我都不再独自决定，全部留到铃口第二次响。”求饶写到这个程度，铃口没有再响。惩罚被减半，不是因为他卑微，而是因为他说得让人无法反驳。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="cast" style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">角色</span>
+        <h2>四个主要角色：谁在分身，谁在摇铃，谁在受罚，谁在求饶</h2>
+        <p>点击角色卡片可查看作者补充的设定说明。</p>
+      </div>
+      <div class="authors">
+        <button class="author" data-name="沈砚" data-role="本体 / 记录者" data-desc="本体，也是铃口契约的保管人。性格克制，擅长把情绪写进条款里。他最大的执念不是控制，而是让每个人知道自己为什么被留下。">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=70" alt="角色沈砚头像：本体与铃口契约保管人">
+          <span><b>沈砚</b><span>本体 / 记录者</span></span>
+        </button>
+        <button class="author" data-name="言七" data-role="第一分身 / 执行者" data-desc="最听话的一道分身，负责执行惩罚。她从不质疑条款，却在第九卷第一次替别人求饶，理由是“他自己说不清楚，我替他说”。">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=70" alt="角色言七头像：第一分身与惩罚执行者">
+          <span><b>言七</b><span>第一分身 / 执行者</span></span>
+        </button>
+        <button class="author" data-name="阿渡" data-role="第三分身 / 反叛者" data-desc="最后被分裂出来的一道分身，记忆最少，脾气最硬。他总在问同一个问题：“如果求饶能减半，那为什么一开始不把话说清楚？”">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=70" alt="角色阿渡头像：第三分身与反叛者">
+          <span><b>阿渡</b><span>第三分身 / 反叛者</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <span class="eyebrow">读者互动</span>
+          <h2>把这一页收进书架，或者替铃口投票</h2>
+          <p>点赞表示你喜欢这一版设定，收藏表示你打算读完十二卷。数字会即时更新，方便你下次回来继续读到断点。</p>
+          <div class="interact">
+            <button class="icon-btn" id="likeBtn" aria-pressed="false">♡ 喜欢 <span id="likeCount">1284</span></button>
+            <button class="icon-btn" id="favBtn" aria-pressed="false">☆ 收藏</button>
+            <button class="icon-btn" id="copyBtn">⧉ 复制链接</button>
+            <button class="icon-btn" id="shareBtn">↗ 分享提示</button>
+          </div>
+          <p class="mini-note" id="stateNote">当前状态：未收藏。铃口记录中，这一页被标记为“可继续阅读”。</p>
+        </div>
+        <div class="panel-art">
+          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=700&q=70" alt="读者互动区配图：清晨湖面上的光，象征读完一部系列后的平静">
+          <ul class="bars">
+            <li>分身设定好评度<div class="bar"><i style="width:92%"></i></div></li>
+            <li>铃口规则清晰度<div class="bar"><i style="width:88%"></i></div></li>
+            <li>惩罚条款合理性<div class="bar"><i style="width:80%"></i></div></li>
+            <li>求饶段落可读性<div class="bar"><i style="width:95%"></i></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于分身、铃口、惩罚与求饶的八个问题</h2>
+        <p>这些问题来自读者来信，按出现频率排序。</p>
+      </div>
+      <div class="faq">
+        <details class="item" open>
+          <summary>分身和本体是同一个人吗？</summary>
+          <p>是，也不是。分身共享本体的部分记忆，但从分裂那一刻起拥有独立判断。正文里有一句反复出现的话：“分身是本体暂时放出去的那一部分。”等到铃口第三响，他们必须归位。</p>
+        </details>
+        <details class="item">
+          <summary>铃口为什么必须摇三次？</summary>
+          <p>一次是生效，两次是升级，三次是归位。作者把三次放进了每一卷的节奏里：读者读到卷末，基本能猜到铃口会不会响第三下。可预测，并不等于不紧张。</p>
+        </details>
+        <details class="item">
+          <summary>惩罚会不会太重？</summary>
+          <p>全书没有出现过不可逆的伤害。最重的惩罚是交回一段记忆，最轻的是一句真实陈述。设定里有一句：惩罚的意义是让认罚的人知道代价在哪，而不是让人难受。</p>
+        </details>
+        <details class="item">
+          <summary>求饶到底该怎么写才有效？</summary>
+          <p>三步：认罚，说明已知代价，给出可执行补偿。三步都要具体。第九卷的公开朗读里，最短的一份求饶只有四十二个字，却拿到了最好的评价。</p>
+        </details>
+        <details class="item">
+          <summary>为什么分身越多，危险越大？</summary>
+          <p>因为分身承受的伤害会回到本体，而分身说过的谎也会留在本体。分身数的增加，意味着判断力上升、可信度下降，这两件事同时发生。</p>
+        </details>
+        <details class="item">
+          <summary>新读者应该从哪一卷开始？</summary>
+          <p>建议从卷二开始，铃口初响是全书规则的起点；再跳回卷一补分身设定，最后直接读卷九的求饶记录。这样读，节奏最顺。</p>
+        </details>
+        <details class="item">
+          <summary>铃口可以不响吗？</summary>
+          <p>卷十专门讨论了这个问题。铃口三夜不响，不代表契约消失，只代表所有人在没有提醒的情况下仍然选择遵守。作者说，这一卷想写的是“没人看着的时候”。</p>
+        </details>
+        <details class="item">
+          <summary>这个系列有没有后续？</summary>
+          <p>终卷之后还有一部外传，视角换成一道没有名字的分身。外传延续铃口规则，但不再使用本体的叙述口吻。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">加入</span>
+        <h2>订阅更新：铃口一响，我们就通知你</h2>
+        <p>留下邮箱即可订阅新卷提醒、角色设定更新与每月的读者问答。我们只发送与《分身》系列相关的内容，不打扰。</p>
+      </div>
+      <form id="subForm" style="display:flex;gap:.6rem;flex-wrap:wrap;max-width:620px">
+        <label for="email" style="position:absolute;left:-9999px">邮箱地址</label>
+        <input id="email" type="email" required placeholder="输入你的邮箱" style="flex:1 1 240px;padding:.72rem 1rem;border-radius:999px;border:1px solid var(--line);font-family:inherit;font-size:.95rem">
+        <button class="btn btn-primary" type="submit">订阅更新</button>
+      </form>
+      <p class="mini-note" id="subNote" style="margin-top:.8rem">订阅后可在邮箱中收到卷目更新提醒。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>分身 · 铃口 · 惩罚 · 求饶</h4>
+        <p style="font-size:.9rem;margin:0;color:#c6c1ee">一个以分身、铃口、惩罚、求饶为核心设定的幻想叙事阅读站。十二卷连载已完成，外传正在整理。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">全书概览</a></li>
+          <li><a href="#volumes">卷目与筛选</a></li>
+          <li><a href="#chapters">三章试读</a></li>
+          <li><a href="#cast">主要角色</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关键词索引</h4>
+        <ul>
+          <li><a href="#volumes">分身设定与记忆切割</a></li>
+          <li><a href="#volumes">铃口契约与摇铃规则</a></li>
+          <li><a href="#chapters">惩罚条款与执行方式</a></li>
+          <li><a href="#chapters">求饶格式与协商退路</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 分身系列 · 全部内容为虚构创作</span>
+      <span>最后更新：2026/12/3</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">关闭</button>
+    <h3 id="modalTitle">角色设定</h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<button id="top-btn" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕ 收起' : '☰ 目录';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.textContent = '☰ 目录';
+      }
+    });
+  });
+
+  // 标签筛选
+  const chips = document.querySelectorAll('.chip');
+  const cards = Array.from(document.querySelectorAll('#volGrid .card'));
+  const empty = document.getElementById('volEmpty');
+  const searchInput = document.getElementById('volSearch');
+  let activeFilter = 'all';
+
+  function applyFilter(){
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(function(card){
+      const tags = (card.dataset.tags || '').split(/\s+/);
+      const matchTag = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      const text = card.textContent.toLowerCase();
+      const matchText = !q || text.indexOf(q) !== -1;
+      const show = matchTag && matchText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    empty.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // Toast
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 点赞
+  const likeBtn = document.getElementById('likeBtn');
+  const likeCount = document.getElementById('likeCount');
+  let liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    const base = 1284;
+    likeCount.textContent = liked ? base + 1 : base;
+    likeBtn.firstChild.nodeValue = liked ? '♥ 已喜欢 ' : '♡ 喜欢 ';
+    showToast(liked ? '已加入喜欢，铃口记下了这一票' : '已取消喜欢');
+  });
+
+  // 收藏
+  const favBtn = document.getElementById('favBtn');
+  const stateNote = document.getElementById('stateNote');
+  let faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+    stateNote.textContent = faved
+      ? '当前状态：已收藏。铃口记录中，这一页被标记为“读至卷九后回看”。'
+      : '当前状态：未收藏。铃口记录中，这一页被标记为“可继续阅读”。';
+    showToast(faved ? '已收藏，下次可直接回到这里' : '已取消收藏');
+  });
+
+  // 复制链接
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    const url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可以发给同样在读的人');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  // 分享提示
+  const shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title:'分身 · 铃口 · 惩罚 · 求饶',
+        text:'一部以分身、铃口、惩罚、求饶为核心设定的长篇连载',
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      showToast('分享方式：复制当前页面链接发送给朋友即可');
+    }
+  });
+
+  // 角色弹窗
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalText = document.getElementById('modalText');
+  const modalClose = document.getElementById('modalClose');
+  document.querySelectorAll('.author').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      modalTitle.textContent = btn.dataset.name + ' · ' + btn.dataset.role;
+      modalText.textContent = btn.dataset.desc;
+      modal.classList.add('show');
+      modalClose.focus();
+    });
+  });
+  modalClose.addEventListener('click', function(){ modal.classList.remove('show'); });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) modal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modal.classList.remove('show');
+  });
+
+  // 订阅
+  const subForm = document.getElementById('subForm');
+  const subNote = document.getElementById('subNote');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    if(!email){ return; }
+    subNote.textContent = '已订阅：' + email + '。铃口一响，我们会第一时间通知你。';
+    showToast('订阅成功');
+    subForm.reset();
+  });
+
+  // 回到顶部
+  const topBtn = document.getElementById('top-btn');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "分身 · 铃口 · 惩罚 · 求饶",
+  "alternateName": "分身系列",
+  "url": "https://example.com/fenshen-lingkou",
+  "inLanguage": "zh-CN",
+  "description": "以分身、铃口、惩罚、求饶为核心设定的长篇幻想连载阅读站，提供十二卷卷目、章节试读、角色设定与读者互动。",
+  "dateModified": "2026-12-03",
+  "publisher": {
+    "@type": "Organization",
+    "name": "分身系列编辑部"
+  },
+  "keywords": "分身, 铃口, 惩罚, 求饶"
+}
+</script>
+</body>
+</html>
